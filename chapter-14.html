@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Canva AI - AI Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Shared Tailwind Config -->
+    <script src="assets/tailwind-config.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/shared.css">
+</head>
+<body class="bg-surface dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md md:px-xl h-[72px] bg-white/70 dark:bg-slate-955/70 backdrop-blur-xl border-b border-outline/10 dark:border-white/10 shadow-[0_20px_40px_rgba(0,88,188,0.03)] transition-all duration-300">
+        <div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-base">
+                <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html">Home</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#chapters">Chapters</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#about">About</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <!-- Color Theme Selector dots -->
+                <div class="flex items-center gap-1.5 mr-2">
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+                </div>
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <a href="index.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">Get Started</a>
+                <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html">Home</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+        </div>
+    </header>
+
+    <!-- Roadmap Drawer -->
+    <div id="roadmap-drawer" class="fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[100] bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-l border-outline/10 dark:border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.15)] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-heading font-extrabold text-xl text-on-surface dark:text-white flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary dark:text-blue-400 animate-pulse">route</span>
+                Your Learning Path
+            </h3>
+            <button id="close-drawer" class="p-1 hover:bg-surface-container dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined dark:text-white">close</span>
+            </button>
+        </div>
+        
+        <!-- Progress Summary Card -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="flex items-center gap-md">
+                <!-- Circular Progress SVG -->
+                <div class="relative w-16 h-16">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-slate-200 dark:text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="progress-ring-fill" class="text-primary dark:text-blue-400 transition-all duration-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-heading font-black text-sm text-on-surface dark:text-white" id="progress-percentage">
+                        0%
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-on-surface dark:text-white text-sm" id="progress-summary-title">No Chapters Completed</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="progress-summary-desc">Mark tasks to track your certification progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Roadmap Timeline -->
+        <div class="flex-1 overflow-y-auto p-md space-y-md" id="roadmap-timeline-container">
+            <!-- Timeline items rendered by JS -->
+        </div>
+    </div>
+
+    <main class="pt-[72px]">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-xl pb-lg px-md md:px-xl max-w-container-max mx-auto overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+            
+            <div class="fade-up text-center relative z-10">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-300 rounded-full mb-md">
+                        <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                        <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Mastery Chapter 14</span>
+                    </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white mb-sm tracking-tight font-extrabold">Canva AI</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">Canva's Magic Studio suite — text-to-design, Magic Write, and one-click background removal for non-designers.</p>
+            </div>
+            
+            <div class="fade-up flex flex-wrap gap-md justify-center" style="animation-delay: 0.1s; margin-top: 2.5rem;">
+                <a href="https://www.canva.com/" target="_blank" class="px-xl h-14 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-full hover:shadow-[0_0_20px_rgba(0,88,188,0.25)] transition-all active:scale-95 flex items-center gap-sm text-center justify-center shadow-lg">
+                    Official Website
+                    <span class="material-symbols-outlined">open_in_new</span>
+                </a>
+                <a href="https://www.canva.dev/docs/connect/" target="_blank" class="px-xl h-14 glass-card text-on-surface dark:text-white font-bold rounded-full hover:bg-white transition-all active:scale-95 flex items-center gap-sm border border-outline/25 dark:border-white/10 text-center justify-center">
+                    Documentation
+                    <span class="material-symbols-outlined">description</span>
+                </a>
+                <a href="https://www.canva.com/pricing/" target="_blank" class="px-xl h-14 glass-card text-on-surface dark:text-white font-bold rounded-full hover:bg-white transition-all active:scale-95 flex items-center gap-sm border border-outline/25 dark:border-white/10 text-center justify-center">
+                    Pricing
+                    <span class="material-symbols-outlined">payments</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Introduction & Learning Purpose -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-xl items-start">
+                
+                <!-- Introduction -->
+                <div class="fade-up space-y-md" style="animation-delay: 0.2s;">
+                    <h2 class="font-heading font-extrabold text-3xl text-on-surface dark:text-white leading-tight tracking-tight animate-pulse">Introduction</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                        Canva's Magic Studio brings visual AI to everyone. Ideal for non-designers, Magic Studio allows you to generate complete layouts, rewrite slide texts, and isolate product graphics in a single click.
+                    </p>
+                    <div class="p-md rounded-xl bg-surface-container-low dark:bg-slate-900/40 border border-outline-variant/35 dark:border-white/10 italic text-on-surface-variant dark:text-slate-400 leading-relaxed">
+                        "Canva AI bridges the gap between raw assets and final design templates in a single click."
+                    </div>
+                </div>
+                
+                <!-- Why Learn Card -->
+                <div class="fade-up p-xl glass-card rounded-[2rem] premium-glow border border-white/40 dark:border-white/10" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-sm mb-md text-secondary dark:text-blue-400">
+                        <span class="material-symbols-outlined text-[28px] animate-bounce">psychology</span>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">Why are we learning this?</h3>
+                    </div>
+                    <ul class="space-y-md">
+                        <li class="flex gap-md">
+                            <span class="material-symbols-outlined text-primary dark:text-blue-400 mt-1">check_circle</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white font-semibold">Magic Design Layouts</strong>
+                                <span class="text-on-surface-variant dark:text-slate-300 text-sm">Create professional social graphics and presentations from simple text prompts.</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-md">
+                            <span class="material-symbols-outlined text-primary dark:text-blue-400 mt-1">check_circle</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white font-semibold">Non-Designer Friendly</strong>
+                                <span class="text-on-surface-variant dark:text-slate-300 text-sm">Edit visual components, typography, and spacing without learning complex software.</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-md">
+                            <span class="material-symbols-outlined text-primary dark:text-blue-400 mt-1">check_circle</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white font-semibold">Magic Eraser & Backgrounds</strong>
+                                <span class="text-on-surface-variant dark:text-slate-300 text-sm">Isolate and modify products in a single click to match marketing templates.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Grid -->
+        <section class="py-xl bg-surface-container-lowest/50 dark:bg-slate-900/20 border-t border-b border-outline/5 dark:border-white/5">
+            <div class="px-md md:px-xl max-w-container-max mx-auto">
+                <div class="text-center mb-xl fade-up" style="animation-delay: 0.4s;">
+                    <h2 class="font-heading font-extrabold text-3xl text-on-surface dark:text-white mb-sm">Core Features</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-xl mx-auto">Master these essential pillars to unlock the full potential of Canva AI.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                    <div class="fade-up p-md md:p-lg glass-card rounded-[1.5rem] hover:translate-y-[-8px] transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary dark:bg-primary/20 dark:text-blue-300 flex items-center justify-center mb-md group-hover:scale-110 transition-transform shadow-inner">
+                            <span class="material-symbols-outlined text-2xl">design_services</span>
+                        </div>
+                        <h4 class="font-heading font-extrabold text-lg text-on-surface dark:text-white mb-xs">Magic Design</h4>
+                        <p class="text-on-surface-variant dark:text-slate-400 text-sm leading-relaxed">Generate tailored presentation slides and posters from a text brief.</p>
+                    </div>
+                    <div class="fade-up p-md md:p-lg glass-card rounded-[1.5rem] hover:translate-y-[-8px] transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary dark:bg-secondary/20 dark:text-purple-300 flex items-center justify-center mb-md group-hover:scale-110 transition-transform shadow-inner">
+                            <span class="material-symbols-outlined text-2xl">edit_note</span>
+                        </div>
+                        <h4 class="font-heading font-extrabold text-lg text-on-surface dark:text-white mb-xs">Magic Write</h4>
+                        <p class="text-on-surface-variant dark:text-slate-400 text-sm leading-relaxed">Draft and rewrite slide copy to fit short, engaging marketing formats.</p>
+                    </div>
+                    <div class="fade-up p-md md:p-lg glass-card rounded-[1.5rem] hover:translate-y-[-8px] transition-all duration-500 group">
+                        <div class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary dark:bg-slate-800 dark:text-slate-200 flex items-center justify-center mb-md group-hover:scale-110 transition-transform shadow-inner">
+                            <span class="material-symbols-outlined text-2xl">backspace</span>
+                        </div>
+                        <h4 class="font-heading font-extrabold text-lg text-on-surface dark:text-white mb-xs">Magic Eraser</h4>
+                        <p class="text-on-surface-variant dark:text-slate-400 text-sm leading-relaxed">Instantly remove backgrounds and erase distracting elements from images.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-world Applications -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto">
+            <h2 class="font-heading font-extrabold text-3xl text-on-surface dark:text-white mb-xl text-center fade-up">Real-world Applications</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <div class="fade-up relative h-[400px] rounded-[2rem] overflow-hidden group shadow-md border border-white/20 dark:border-white/5" style="animation-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500&auto=format&fit=crop&q=60" alt="Social Graphics" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-md text-white">
+                        <h5 class="font-heading font-extrabold text-lg">Social Graphics</h5>
+                        <p class="text-xs text-white/80 mt-1 leading-relaxed">Generating ad templates and posts for Instagram/LinkedIn.</p>
+                    </div>
+                </div>
+                <div class="fade-up relative h-[400px] rounded-[2rem] overflow-hidden group shadow-md border border-white/20 dark:border-white/5" style="animation-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500&auto=format&fit=crop&q=60" alt="Presentation Decks" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-md text-white">
+                        <h5 class="font-heading font-extrabold text-lg">Presentation Decks</h5>
+                        <p class="text-xs text-white/80 mt-1 leading-relaxed">Generating slide foundations sharing consistent branding guides.</p>
+                    </div>
+                </div>
+                <div class="fade-up relative h-[400px] rounded-[2rem] overflow-hidden group shadow-md border border-white/20 dark:border-white/5" style="animation-delay: 0.30000000000000004s;">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&auto=format&fit=crop&q=60" alt="Product Flyers" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-md text-white">
+                        <h5 class="font-heading font-extrabold text-lg">Product Flyers</h5>
+                        <p class="text-xs text-white/80 mt-1 leading-relaxed">Removing background clutter to highlight catalog items.</p>
+                    </div>
+                </div>
+                <div class="fade-up relative h-[400px] rounded-[2rem] overflow-hidden group shadow-md border border-white/20 dark:border-white/5" style="animation-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?w=500&auto=format&fit=crop&q=60" alt="Marketing Banners" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-md text-white">
+                        <h5 class="font-heading font-extrabold text-lg">Marketing Banners</h5>
+                        <p class="text-xs text-white/80 mt-1 leading-relaxed">Drafting promotional event banners with typography presets.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plugins & Integrations Section -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5" id="plugins">
+            <div class="text-center mb-xl fade-up">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-secondary/10 dark:bg-secondary/20 text-secondary dark:text-purple-300 rounded-full mb-md">
+                    <span class="material-symbols-outlined text-[16px]">extension</span>
+                    <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Plugins &amp; Integrations</span>
+                </div>
+                <h2 class="font-heading font-extrabold text-3xl text-on-surface dark:text-white mb-sm">Popular Integrations for Canva AI</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-2xl mx-auto">These plugins and connectors extend Canva AI's capabilities. Learn what each one does and exactly how to start using it today.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="fade-up p-md rounded-2xl border bg-teal-50 dark:bg-teal-900/20 border-teal-200 dark:border-teal-800/40 flex flex-col gap-sm hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-heading font-extrabold text-base text-on-surface dark:text-white">Google Drive</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-teal-700 dark:text-teal-300 bg-teal-100 dark:bg-teal-900/40">Integration</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#128205; What it does</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">Canva connects to Google Drive so you can import photos, documents, and assets directly into your Canva designs without downloading and re-uploading.</p>
+                        </div>
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#9889; How to use</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">In Canva, click the "Apps" panel > "Google Drive". Authorize access. Browse your Drive folders and click any image or file to add it directly to your current Canva design.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up p-md rounded-2xl border bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800/40 flex flex-col gap-sm hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">cloud_download</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-heading font-extrabold text-base text-on-surface dark:text-white">Dropbox</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/40">Integration</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#128205; What it does</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">The Dropbox integration lets you access and import your Dropbox stored photos, videos, and brand assets directly within the Canva editor.</p>
+                        </div>
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#9889; How to use</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">In Canva sidebar, click Apps > Dropbox. Sign in to your Dropbox account. Navigate your folders and click any asset to place it directly into your open design canvas.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up p-md rounded-2xl border bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800/40 flex flex-col gap-sm hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-heading font-extrabold text-base text-on-surface dark:text-white">Magic Studio</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/40">Integration</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#128205; What it does</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">Magic Studio is Canva's AI suite — including Magic Write (text generation), Magic Eraser (object removal), Magic Expand (background extension), and Magic Animate.</p>
+                        </div>
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#9889; How to use</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">In any Canva design, click "Apps" > "Magic Studio". Select a tool: Magic Write to generate text from a prompt, Magic Eraser to remove objects from images, or Magic Expand to fill background with AI.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up p-md rounded-2xl border bg-pink-50 dark:bg-pink-900/20 border-pink-200 dark:border-pink-800/40 flex flex-col gap-sm hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">camera_alt</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-heading font-extrabold text-base text-on-surface dark:text-white">Instagram</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-pink-700 dark:text-pink-300 bg-pink-100 dark:bg-pink-900/40">Integration</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#128205; What it does</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">Publish your Canva designs directly to Instagram without downloading — including posts, reels covers, and story graphics sized perfectly for the platform.</p>
+                        </div>
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#9889; How to use</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">After finishing your Canva design, click "Share" > "Instagram". Connect your Instagram Business or Creator account. Choose Feed Post, Story, or Reel and publish directly from Canva.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-up p-md rounded-2xl border bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800/40 flex flex-col gap-sm hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">thumb_up</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-heading font-extrabold text-base text-on-surface dark:text-white">Facebook</h4>
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/40">Integration</span>
+                        </div>
+                    </div>
+                    <div class="space-y-sm">
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#128205; What it does</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">Canva connects directly to Facebook Pages to schedule and publish posts, event banners, and ad creatives from within the design interface.</p>
+                        </div>
+                        <div class="p-sm rounded-xl bg-white/60 dark:bg-slate-800/40">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400 mb-1">&#9889; How to use</p>
+                            <p class="text-sm text-on-surface dark:text-slate-200 leading-relaxed">In Canva, click "Share" > "Social Media" > "Facebook". Connect your Facebook account and Page. Choose the post type, add a caption, and either publish now or schedule for later.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Statement -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto">
+            <div class="fade-up p-xl md:p-[64px] rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary text-white relative overflow-hidden premium-glow shadow-xl shadow-primary/10" style="animation-delay: 0.5s;">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="font-label-md text-[14px] font-bold uppercase tracking-[0.2em] text-white/70 mb-md block">Chapter Project</span>
+                    <h2 class="font-heading font-extrabold text-3xl md:text-[40px] md:leading-tight mb-md">Launch Poster Campaign</h2>
+                    <p class="text-white/80 font-body-lg mb-lg leading-relaxed">Create a 3-page brand launch asset kit using Canva's Magic Design, including custom backgrounds and typography presets.</p>
+                    <a href="#evaluation-criteria" class="inline-flex px-xl h-14 bg-white text-primary font-heading font-extrabold rounded-full hover:scale-105 transition-all items-center gap-sm shadow-xl active:scale-95 text-center justify-center">
+                        Start Project
+                        <span class="material-symbols-outlined font-bold">rocket_launch</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evaluation Criteria -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-b border-outline/5 dark:border-white/5" id="evaluation-criteria">
+            <div class="fade-up max-w-2xl mx-auto" style="animation-delay: 0.6s;">
+                <h2 class="font-heading font-extrabold text-3xl text-on-surface dark:text-white text-center mb-xl">Evaluation Criteria</h2>
+                <div class="space-y-sm">
+                    <label class="flex items-center gap-md p-md glass-card rounded-2xl cursor-pointer transition-all border border-white/40 dark:border-white/5 hover:border-primary/20 dark:hover:border-blue-400/20">
+                        <input class="w-5 h-5 rounded border-outline text-primary dark:text-blue-500 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" type="checkbox"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-slate-200">Magic Design layout generated successfully</span>
+                    </label>
+                    <label class="flex items-center gap-md p-md glass-card rounded-2xl cursor-pointer transition-all border border-white/40 dark:border-white/5 hover:border-primary/20 dark:hover:border-blue-400/20">
+                        <input class="w-5 h-5 rounded border-outline text-primary dark:text-blue-500 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" type="checkbox"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-slate-200">Magic Write copy optimized for CTA</span>
+                    </label>
+                    <label class="flex items-center gap-md p-md glass-card rounded-2xl cursor-pointer transition-all border border-white/40 dark:border-white/5 hover:border-primary/20 dark:hover:border-blue-400/20">
+                        <input class="w-5 h-5 rounded border-outline text-primary dark:text-blue-500 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" type="checkbox"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-slate-200">Clean background removals on assets</span>
+                    </label>
+                    <label class="flex items-center gap-md p-md glass-card rounded-2xl cursor-pointer transition-all border border-white/40 dark:border-white/5 hover:border-primary/20 dark:hover:border-blue-400/20">
+                        <input class="w-5 h-5 rounded border-outline text-primary dark:text-blue-500 focus:ring-primary dark:bg-slate-900 dark:border-slate-700" type="checkbox"/>
+                        <span class="text-sm font-semibold text-on-surface dark:text-slate-200">Cohesive visual identity across slides</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Navigation Links -->
+        <section class="py-xl bg-surface-container-low/30 dark:bg-slate-900/10">
+            <div class="px-md md:px-xl max-w-container-max mx-auto flex justify-between items-center">
+                <a class="group flex flex-col gap-xs transition-all" href="chapter-13.html">
+                    <span class="font-label-md text-on-surface-variant dark:text-slate-400 uppercase tracking-widest flex items-center gap-xs text-xs font-bold">
+                        <span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+                        Previous
+                    </span>
+                    <span class="font-heading font-bold text-[18px] md:text-[22px] text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-blue-400 transition-colors mt-1">AssemblyAI</span>
+                </a>
+                <div class="h-12 w-[1px] bg-outline/20"></div>
+                <a class="group flex flex-col items-end gap-xs transition-all text-right" href="chapter-15.html">
+                    <span class="font-label-md text-on-surface-variant dark:text-slate-400 uppercase tracking-widest flex items-center gap-xs text-xs font-bold">
+                        Next
+                        <span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+                    </span>
+                    <span class="font-heading font-bold text-[18px] md:text-[22px] text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-blue-400 transition-colors mt-1">Veo 3</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl bg-surface-container-lowest dark:bg-slate-955 border-t border-outline-variant/20 dark:border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center px-md md:px-xl max-w-container-max mx-auto gap-md">
+            <div class="flex flex-col items-center md:items-start gap-xs">
+                <span class="font-heading font-extrabold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</span>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">© 2026 AI Mastery. All rights reserved.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Twitter</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Discord</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/shared.js" defer></script>
+</body>
+</html>
