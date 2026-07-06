@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Website Building Comparison - AI Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Shared Tailwind Config -->
+    <script src="assets/tailwind-config.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/shared.css">
+</head>
+<body class="bg-surface dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md md:px-xl h-[72px] bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-outline/10 dark:border-white/10 shadow-[0_20px_40px_rgba(0,88,188,0.03)] transition-all duration-300">
+        <div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-base">
+                <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html">Home</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#chapters">Chapters</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#about">About</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <!-- Color Theme Selector dots -->
+                <div class="flex items-center gap-1.5 mr-2">
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+                </div>
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <a href="index.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">Get Started</a>
+                <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html">Home</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+        </div>
+    </header>
+
+    <!-- Roadmap Drawer -->
+    <div id="roadmap-drawer" class="fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[100] bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-l border-outline/10 dark:border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.15)] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-heading font-extrabold text-xl text-on-surface dark:text-white flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary dark:text-blue-400 animate-pulse">route</span>
+                Your Learning Path
+            </h3>
+            <button id="close-drawer" class="p-1 hover:bg-surface-container dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined dark:text-white">close</span>
+            </button>
+        </div>
+        
+        <!-- Progress Summary Card -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="flex items-center gap-md">
+                <div class="relative w-16 h-16">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-slate-200 dark:text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="progress-ring-fill" class="text-primary dark:text-blue-400 transition-all duration-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-heading font-black text-sm text-on-surface dark:text-white" id="progress-percentage">
+                        0%
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-on-surface dark:text-white text-sm" id="progress-summary-title">No Chapters Completed</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="progress-summary-desc">Mark tasks to track your certification progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Roadmap Timeline -->
+        <div class="flex-1 overflow-y-auto p-md space-y-md" id="roadmap-timeline-container">
+            <!-- Timeline items rendered by JS -->
+        </div>
+    </div>
+
+    <main class="pt-[72px]">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-xl pb-lg px-md md:px-xl max-w-container-max mx-auto overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+            
+            <div class="fade-up text-center relative z-10">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-300 rounded-full mb-md">
+                    <span class="material-symbols-outlined text-[16px]">web</span>
+                    <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Category Overview</span>
+                </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white mb-sm tracking-tight font-extrabold">Website Building</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                    AI Website Builders allow you to create websites simply by describing what you want in natural language. Instead of manually writing HTML, CSS, JavaScript, or React code, you tell the AI your requirements, and it generates the website for you.
+                </p>
+                <div class="mt-md p-md rounded-xl max-w-3xl mx-auto bg-surface-container-low dark:bg-slate-900/60 border border-outline-variant/35 dark:border-white/10 text-on-surface-variant dark:text-slate-400 text-sm">
+                    These tools are ideal for entrepreneurs, students, startups, designers, and developers who want to build websites quickly without starting from scratch. AI website builders don't eliminate coding—they automate the repetitive parts so you can focus on design, features, and user experience.
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Questions / Core Value Proposition -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="p-lg glass-card rounded-2xl border border-primary/20 bg-primary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-primary dark:text-blue-400 mb-xs">Why should I use an AI website builder instead of coding myself?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        Most beginners think AI website builders replace developers. That's not true. They speed up development, allowing you to go from concept to functional interfaces in minutes rather than days. They are ideal for prototypes, landing pages, dashboards, and MVPs.
+                    </p>
+                </div>
+                <div class="p-lg glass-card rounded-2xl border border-secondary/20 bg-secondary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-secondary dark:text-purple-400 mb-xs">How do they help developers?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        Instead of manually designing elements and styling templates from scratch, you describe your user interface, and the builder scaffolds clean components. This automates the repetitive frontend boilerplate so developers can focus directly on application logic.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Models Breakdown -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="space-y-lg max-w-4xl mx-auto">
+                
+                <!-- Lovable -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Lovable</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Natural Language to React App</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Lovable?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Lovable is an AI-powered website and web application builder that converts plain English prompts into complete React applications. It can generate modern user interfaces, dashboards, landing pages, forms, authentication pages, and SaaS applications in just a few minutes. Instead of writing hundreds of lines of code, you describe your idea and let the AI build the frontend.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Landing pages</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Startup websites</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">SaaS dashboards & panels</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Portfolio websites</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">MVP development</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">React interfaces</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Lovable?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Lovable focuses on speed. Instead of hours of layout work, you describe features like: <em>"Build a dashboard with charts and responsive tabs,"</em> and get edit-ready code instantly.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Lovable when building startup MVPs, designing client prototypes, creating landing pages, or rapidly generating React layouts.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-green-600 dark:text-green-400 block">🟢 Strengths</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Very fast UI generation</li>
+                                <li>Clean React component structure</li>
+                                <li>Responsive layouts & Tailwind design</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Complex logic still requires coding.</li>
+                                <li>Custom animations may need manual editing.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comparison Tables -->
+        <section class="py-xl bg-surface-container-lowest/50 dark:bg-slate-900/20 border-t border-b border-outline/5 dark:border-white/5">
+            <div class="px-md md:px-xl max-w-container-max mx-auto max-w-4xl space-y-xl">
+                
+                <!-- Table 1: Lovable vs Traditional Development -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Time & effort</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Lovable vs Traditional Development</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400">Feature</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400">Lovable AI</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400">Traditional Coding</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm">
+                                <tr>
+                                    <td class="py-sm font-semibold">Time to Build</td>
+                                    <td class="py-sm">Minutes</td>
+                                    <td class="py-sm">Days or Weeks</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Coding Required</td>
+                                    <td class="py-sm">Very Little</td>
+                                    <td class="py-sm">Complete Manual Code</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">UI Design</td>
+                                    <td class="py-sm">AI Generated Layouts</td>
+                                    <td class="py-sm">Manual CSS/Tailwind design</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Rapid Prototyping</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Customization</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Best For</td>
+                                    <td class="py-sm">MVPs & Frontends</td>
+                                    <td class="py-sm">Production Systems</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: Lovable vs ChatGPT -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-secondary dark:text-purple-400">Tool Selection</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Lovable vs ChatGPT</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-350 leading-relaxed mb-sm">
+                        Many beginners ask: <em>"Why can't I just use ChatGPT to build websites?"</em> The difference is how they handle the output files:
+                    </p>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">ChatGPT</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">Lovable</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm leading-relaxed">
+                                <tr>
+                                    <td class="py-md pr-md">Generates raw code blocks.</td>
+                                    <td class="py-md pl-md">Builds the interface automatically.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-md pr-md">Explains how code works and debugs issues.</td>
+                                    <td class="py-md pl-md">Generates a complete React project directory.</td>
+                                </tr>
+                                    <td class="py-md pr-md">Requires you to copy, paste, and run code yourself locally.</td>
+                                    <td class="py-md pl-md">Allows you to visually edit and iterate directly via conversation.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 text-xs mt-md leading-relaxed">
+                        <strong>Think of it like this:</strong><br/>
+                        💬 <strong>ChatGPT</strong> is like a senior developer giving you instructions and code snippets.<br/>
+                        💻 <strong>Lovable</strong> is like having a dedicated frontend developer who immediately starts building the screens you describe.
+                    </div>
+                </div>
+
+                <!-- Table 3: Quick Tool Guide -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Action Plan</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">If You Want To...</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">If You Want To...</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">Recommended Tool</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm">
+                                <tr>
+                                    <td class="py-sm font-semibold">Learn web development</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Build a landing page quickly</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">Lovable</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Create a startup MVP</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">Lovable</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Understand React code logic</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Prototype an idea for a client</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">Lovable</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Build a production-ready backend</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold border border-outline/25">ChatGPT + Manual Development</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Real-World Workflow -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow bg-gradient-to-r from-primary/5 to-secondary/5">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Methodology</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Real-World Startup Workflow</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-355 leading-relaxed mb-md">
+                        Combine AI tools strategically to go from concept to working code:
+                    </p>
+                    <div class="space-y-sm">
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Define & Plan</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Use ChatGPT to define your product requirements, draft copywriting, and outline app features.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Frontend Generation</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Use Lovable to instantly generate the landing page and interactive React dashboard UI.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Backend Connection</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Connect the Lovable generated React frontend components to your backend database APIs.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Feedback & Refinement</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Refine the user experience visually by chatting further with Lovable.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="fade-up p-xl rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary text-white relative overflow-hidden premium-glow shadow-xl">
+                    <h3 class="font-heading font-extrabold text-2xl mb-sm">💡 Key Takeaways</h3>
+                    <ul class="list-disc pl-5 text-white/90 space-y-2 text-sm">
+                        <li>AI website builders help you create websites and web applications using natural language.</li>
+                        <li><strong>Lovable</strong> is designed for fast frontend development, especially for landing pages, dashboards, and MVPs.</li>
+                        <li>It significantly reduces the time required to build modern React interfaces.</li>
+                        <li>While Lovable accelerates UI creation, complex backend logic and production-level customization may still require coding.</li>
+                        <li>Choose Lovable when speed, prototyping, and user interface development are your priorities.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Links -->
+        <section class="py-xl bg-surface-container-low/30 dark:bg-slate-900/10">
+            <div class="px-md md:px-xl max-w-container-max mx-auto flex justify-center">
+                <a class="group inline-flex items-center gap-sm px-xl h-14 bg-gradient-to-r from-primary to-secondary text-white font-heading font-extrabold rounded-full hover:scale-105 transition-all shadow-xl active:scale-95 text-center justify-center cursor-pointer" href="index.html">
+                    <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                    Back to Curriculum Dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl bg-surface-container-lowest dark:bg-slate-950 border-t border-outline-variant/20 dark:border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center px-md md:px-xl max-w-container-max mx-auto gap-md">
+            <div class="flex flex-col items-center md:items-start gap-xs">
+                <span class="font-heading font-extrabold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</span>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">© 2026 AI Mastery. All rights reserved.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Twitter</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Discord</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/shared.js" defer></script>
+</body>
+</html>

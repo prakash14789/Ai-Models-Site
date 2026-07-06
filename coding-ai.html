@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Coding AI Comparison - AI Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Shared Tailwind Config -->
+    <script src="assets/tailwind-config.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/shared.css">
+</head>
+<body class="bg-surface dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md md:px-xl h-[72px] bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-outline/10 dark:border-white/10 shadow-[0_20px_40px_rgba(0,88,188,0.03)] transition-all duration-300">
+        <div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-base">
+                <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html">Home</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#chapters">Chapters</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#about">About</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <!-- Color Theme Selector dots -->
+                <div class="flex items-center gap-1.5 mr-2">
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+                </div>
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <a href="index.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">Get Started</a>
+                <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html">Home</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+        </div>
+    </header>
+
+    <!-- Roadmap Drawer -->
+    <div id="roadmap-drawer" class="fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[100] bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-l border-outline/10 dark:border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.15)] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-heading font-extrabold text-xl text-on-surface dark:text-white flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary dark:text-blue-400 animate-pulse">route</span>
+                Your Learning Path
+            </h3>
+            <button id="close-drawer" class="p-1 hover:bg-surface-container dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined dark:text-white">close</span>
+            </button>
+        </div>
+        
+        <!-- Progress Summary Card -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="flex items-center gap-md">
+                <div class="relative w-16 h-16">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-slate-200 dark:text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="progress-ring-fill" class="text-primary dark:text-blue-400 transition-all duration-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-heading font-black text-sm text-on-surface dark:text-white" id="progress-percentage">
+                        0%
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-on-surface dark:text-white text-sm" id="progress-summary-title">No Chapters Completed</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="progress-summary-desc">Mark tasks to track your certification progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Roadmap Timeline -->
+        <div class="flex-1 overflow-y-auto p-md space-y-md" id="roadmap-timeline-container">
+            <!-- Timeline items rendered by JS -->
+        </div>
+    </div>
+
+    <main class="pt-[72px]">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-xl pb-lg px-md md:px-xl max-w-container-max mx-auto overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+            
+            <div class="fade-up text-center relative z-10">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-300 rounded-full mb-md">
+                    <span class="material-symbols-outlined text-[16px]">code</span>
+                    <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Category Overview</span>
+                </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white mb-sm tracking-tight font-extrabold">Coding AI</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                    Artificial Intelligence has transformed the way developers write software. Today, AI coding assistants can generate code, explain complex concepts, find bugs, optimize programs, and even build complete applications from simple instructions.
+                </p>
+                <div class="mt-md p-md rounded-xl max-w-3xl mx-auto bg-surface-container-low dark:bg-slate-900/60 border border-outline-variant/35 dark:border-white/10 text-on-surface-variant dark:text-slate-400 text-sm">
+                    Choosing the right coding AI depends on your experience level, the type of project you're building, and how you prefer to work. Some are better for learning programming, while others are optimized for large software projects or real-time coding assistance.
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Models Breakdown -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="space-y-lg max-w-4xl mx-auto">
+                
+                <!-- ChatGPT -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">ChatGPT</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">OpenAI</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is ChatGPT for Coding?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            ChatGPT is one of the most popular AI coding assistants. It can write code in multiple programming languages, explain programming concepts, debug errors, optimize existing code, and help developers learn new technologies. Unlike traditional code editors, it explains why the code works, making it an excellent learning companion.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Learning programming</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Python, Java, JS, C++, SQL</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Debugging errors</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Understanding code</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Full-stack apps</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Data Science & ML</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose It?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">ChatGPT is ideal for beginners and professionals because it combines coding with explanations. It supports multiple languages and frameworks.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use ChatGPT when you need to learn a new language, build projects from scratch, fix errors, or generate documentation.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Sometimes generates unnecessary boilerplate code.</li>
+                                <li>May require prompt refinement for complex projects.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claude -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">Claude</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Anthropic</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Claude for Coding?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Claude is an AI assistant that excels at understanding large codebases and providing detailed explanations. Instead of focusing only on writing new code, Claude is particularly strong at reading, analyzing, and improving existing projects.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Large software projects</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Code reviews & auditing</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Refactoring & upgrades</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Explaining complex systems</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Architecture discussions</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Claude?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Claude can process large amounts of code at once, making it easier to understand relationships between multiple files in a complex project.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Claude when you need to understand an unfamiliar project, review multiple files together, improve code quality, or refactor apps.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Not as interactive for learning as ChatGPT.</li>
+                                <li>Focuses more on understanding than rapid inline generation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DeepSeek -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">DeepSeek</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">xAI Partner / Independent</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is DeepSeek?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            DeepSeek is an AI model designed with a strong focus on programming, mathematics, and logical reasoning. It has become extremely popular for solving algorithmic challenges and generating highly optimized code.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Competitive programming</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Algorithms & data structures</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Mathematics</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Performance optimization</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Logical reasoning</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose DeepSeek?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">DeepSeek produces concise and efficient code. It performs exceptionally well on logic puzzles, competitive challenges, and algorithm designs.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use DeepSeek when practicing coding interviews (e.g. LeetCode), optimizing complex database queries, or solving math-heavy computing problems.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Better suited for pure programming than general productivity.</li>
+                                <li>Less focused on explaining concepts in beginner-friendly language.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub Copilot -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300">GitHub Copilot</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">GitHub & OpenAI</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is GitHub Copilot?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            GitHub Copilot is an AI coding assistant developed by GitHub and OpenAI that works inside your code editor. Unlike chat-based AI tools, Copilot provides suggestions as you type, helping developers write code faster without leaving their IDE.
+                        </p>
+                        <p class="text-xs italic text-primary dark:text-blue-400">Think of it as: AI-powered autocomplete for programmers.</p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Real-time inline coding</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Writing repetitive code</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Boilerplate generation</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">IDE integrations (VS Code, JetBrains)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Copilot?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Copilot integrates directly into your editor, predicting what you're writing and completing lines instantly, reducing repetitive typing.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Copilot if you already know programming, spend most of your time inside an IDE, and want to increase writing speed.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Doesn't explain concepts or logic like ChatGPT.</li>
+                                <li>Requires an IDE to get the best experience.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comparison & Recommendation Tables -->
+        <section class="py-xl bg-surface-container-lowest/50 dark:bg-slate-900/20 border-t border-b border-outline/5 dark:border-white/5">
+            <div class="px-md md:px-xl max-w-container-max mx-auto max-w-4xl space-y-xl">
+                
+                <!-- Table 1: Feature Comparison Matrix -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Head-to-Head Comparison</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Coding AI Feature Matrix</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px] text-xs">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10">
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Feature</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">ChatGPT</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Claude</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">DeepSeek</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">GitHub Copilot</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm leading-relaxed">
+                                <tr>
+                                    <td class="py-sm font-semibold">Learn Programming</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Explain Code</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Debug Errors</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Large Codebases</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Competitive Coding</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Code Completion</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Works Inside IDE</td>
+                                    <td class="py-sm">❌</td>
+                                    <td class="py-sm">❌</td>
+                                    <td class="py-sm">❌</td>
+                                    <td class="py-sm text-green-500 font-bold">✅</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Best for Beginners</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: Recommended AI Situation -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-secondary dark:text-purple-400">Match by Intent</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">If You Want To...</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">If You Want To...</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">Recommended AI</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm">
+                                <tr>
+                                    <td class="py-sm font-semibold">Learn programming from scratch</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Understand a large existing project</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 font-bold">Claude</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Solve coding interview questions</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-bold">DeepSeek</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Write code faster inside VS Code</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">GitHub Copilot</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Build a complete application</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Review and improve enterprise code</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 font-bold">Claude</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Practice Data Structures & Algorithms</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-bold">DeepSeek</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Reduce repetitive coding tasks</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">GitHub Copilot</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section: AI Coding Workflow -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow bg-gradient-to-r from-primary/5 to-secondary/5">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Professional Pipeline</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">The Ideal AI Coding Workflow</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-355 leading-relaxed mb-md">
+                        Professional developers often combine multiple AI tools instead of relying on just one:
+                    </p>
+                    <div class="space-y-sm">
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Plan & Architect</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Plan the project structure and gather requirements using ChatGPT.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Initial Generation</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Generate core modules, boilerplate code, or search queries with ChatGPT or DeepSeek.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Inline Completion</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Write implementation logic 10x faster inside IDE using GitHub Copilot autocomplete.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Audit & Refactor</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Review code and refactor files globally with Claude for readability and maintainability.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">5</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Testing & Debugging</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Resolve final errors and exceptions using ChatGPT or Claude.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="fade-up p-xl rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary text-white relative overflow-hidden premium-glow shadow-xl">
+                    <h3 class="font-heading font-extrabold text-2xl mb-sm">💡 Key Takeaways</h3>
+                    <ul class="list-disc pl-5 text-white/90 space-y-2 text-sm">
+                        <li>AI coding assistants help developers write, understand, and improve code more efficiently.</li>
+                        <li><strong>ChatGPT</strong> is the best all-round assistant for learning, debugging, and building projects.</li>
+                        <li><strong>Claude</strong> is ideal for understanding and reviewing large, multi-file codebases.</li>
+                        <li><strong>DeepSeek</strong> excels at math, logic puzzles, and competitive programming challenges.</li>
+                        <li><strong>GitHub Copilot</strong> boosts daily autocomplete speed directly inside your IDE.</li>
+                    </ul>
+                    <p class="text-white/70 text-xs mt-md italic">The most effective developers often combine multiple AI coding tools, choosing each one based on the task at hand.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Links -->
+        <section class="py-xl bg-surface-container-low/30 dark:bg-slate-900/10">
+            <div class="px-md md:px-xl max-w-container-max mx-auto flex justify-center">
+                <a class="group inline-flex items-center gap-sm px-xl h-14 bg-gradient-to-r from-primary to-secondary text-white font-heading font-extrabold rounded-full hover:scale-105 transition-all shadow-xl active:scale-95 text-center justify-center cursor-pointer" href="index.html">
+                    <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                    Back to Curriculum Dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl bg-surface-container-lowest dark:bg-slate-950 border-t border-outline-variant/20 dark:border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center px-md md:px-xl max-w-container-max mx-auto gap-md">
+            <div class="flex flex-col items-center md:items-start gap-xs">
+                <span class="font-heading font-extrabold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</span>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">© 2026 AI Mastery. All rights reserved.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Twitter</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Discord</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/shared.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Image Generation Comparison - AI Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Shared Tailwind Config -->
+    <script src="assets/tailwind-config.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/shared.css">
+</head>
+<body class="bg-surface dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md md:px-xl h-[72px] bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-outline/10 dark:border-white/10 shadow-[0_20px_40px_rgba(0,88,188,0.03)] transition-all duration-300">
+        <div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-base">
+                <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html">Home</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#chapters">Chapters</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#about">About</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <!-- Color Theme Selector dots -->
+                <div class="flex items-center gap-1.5 mr-2">
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+                </div>
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <a href="index.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">Get Started</a>
+                <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html">Home</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+        </div>
+    </header>
+
+    <!-- Roadmap Drawer -->
+    <div id="roadmap-drawer" class="fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[100] bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-l border-outline/10 dark:border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.15)] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-heading font-extrabold text-xl text-on-surface dark:text-white flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary dark:text-blue-400 animate-pulse">route</span>
+                Your Learning Path
+            </h3>
+            <button id="close-drawer" class="p-1 hover:bg-surface-container dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined dark:text-white">close</span>
+            </button>
+        </div>
+        
+        <!-- Progress Summary Card -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="flex items-center gap-md">
+                <div class="relative w-16 h-16">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-slate-200 dark:text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="progress-ring-fill" class="text-primary dark:text-blue-400 transition-all duration-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-heading font-black text-sm text-on-surface dark:text-white" id="progress-percentage">
+                        0%
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-on-surface dark:text-white text-sm" id="progress-summary-title">No Chapters Completed</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="progress-summary-desc">Mark tasks to track your certification progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Roadmap Timeline -->
+        <div class="flex-1 overflow-y-auto p-md space-y-md" id="roadmap-timeline-container">
+            <!-- Timeline items rendered by JS -->
+        </div>
+    </div>
+
+    <main class="pt-[72px]">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-xl pb-lg px-md md:px-xl max-w-container-max mx-auto overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+            
+            <div class="fade-up text-center relative z-10">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-300 rounded-full mb-md">
+                    <span class="material-symbols-outlined text-[16px]">image</span>
+                    <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Category Overview</span>
+                </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white mb-sm tracking-tight font-extrabold">Image Generation</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                    AI Image Generators create images from text descriptions, commonly known as Text-to-Image Generation. Instead of drawing manually, you describe what you want, and the AI generates an image within seconds.
+                </p>
+                <div class="mt-md p-md rounded-xl max-w-3xl mx-auto bg-surface-container-low dark:bg-slate-900/60 border border-outline-variant/35 dark:border-white/10 text-on-surface-variant dark:text-slate-400 text-sm">
+                    These tools are used by designers, marketers, architects, game developers, content creators, educators, and businesses to create logos, illustrations, advertisements, product mockups, social media graphics, concept art, and realistic photographs. The quality depends on both the AI model and the prompt you provide.
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Questions / Core Value Proposition -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="p-lg glass-card rounded-2xl border border-primary/20 bg-primary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-primary dark:text-blue-400 mb-xs">If they all generate images, why choose one over another?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        Most beginners think every AI image generator creates the same images. In reality, each tool has a different purpose. For example, Ideogram excels at readable embedded text, Midjourney produces cinematic artwork, Leonardo focuses on design controls, and ChatGPT follows highly detailed instructions.
+                    </p>
+                </div>
+                <div class="p-lg glass-card rounded-2xl border border-secondary/20 bg-secondary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-secondary dark:text-purple-400 mb-xs">What governs output quality?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        Image quality depends heavily on both the underlying model style weights and your prompt detail. Learning to describe camera angles, lighting, styles, and text strings helps you leverage each model's native strength.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Models Breakdown -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="space-y-lg max-w-4xl mx-auto">
+                
+                <!-- ChatGPT -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">ChatGPT (GPT Image)</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">OpenAI</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is ChatGPT Image Generation?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            ChatGPT can generate and edit images using OpenAI's DALL-E model. Unlike traditional AI art tools, it focuses on understanding detailed instructions and following conversational prompts accurately. It is highly useful when you need images with text, diagrams, UI designs, infographics, or simple graphic editing.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Posters & Infographics</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Presentation graphics</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">UI mockups</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Social media posts</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Image editing & diagrams</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose It?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">ChatGPT is excellent at understanding complex details. Instead of "Generate a logo", you can describe color palettes, shapes, styles, and text overlays, and it will follow your guide accurately.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use ChatGPT when you need readable text overlays, diagrams, wireframes, or minor edits to existing graphics.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Not focused on distinct artistic styles as much as Midjourney.</li>
+                                <li>May produce less cinematic details than specialized art models.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leonardo AI -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300">Leonardo AI</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Professional Studio Controls</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Leonardo AI?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Leonardo AI is a professional AI image generation platform built for designers, artists, marketers, and game developers. It provides advanced parameters, layout guides, style customization, consistent characters, and high-quality artwork.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Game assets & sprites</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Character design</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Fantasy & concept art</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Product mockups</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Digital paintings & ads</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Leonardo AI?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Leonardo gives users advanced controls. You can enforce style presets, preserve character consistency across scenes, train custom models, and output commercial-grade imagery.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Leonardo when you need character consistency, game assets, product visual mocks, or commercial graphics.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Steep learning curve due to advanced controls.</li>
+                                <li>Requires model experimentation to achieve ideal results.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Midjourney -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Midjourney</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Cinematic & Creative Art</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Midjourney?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Midjourney is one of the most popular AI art generators, known for creating highly artistic, cinematic, and visually stunning images. It focuses on aesthetics and creativity rather than absolute prompt precision.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Concept art & scenes</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Cinematic landscapes</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Creative illustrations</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Book covers & posters</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Midjourney?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">If your goal is visual awe rather than strict diagrams, Midjourney is the industry gold standard. Its lighting, styles, and rendering are exceptionally beautiful.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Midjourney when creating fantasy graphics, album covers, digital wallpapers, or high-concept designs.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Weak at rendering readable text overlays.</li>
+                                <li>Prioritizes aesthetics over exact instruction details.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ideogram -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-900 dark:bg-gray-800 text-white border border-gray-700">Ideogram</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Typography Specialist</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Ideogram?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Ideogram is an AI image generator that specializes in creating images containing accurate and readable text. Most image models struggle with spelling, but Ideogram performs exceptionally well when generating posters, banners, flyers, advertisements, and logos with embedded text.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Posters & banners</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Advertisements</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Logos with typography</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Social media graphics</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Branding packages</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Ideogram?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">If your design includes slogans, words, titles, or marketing callouts, Ideogram is the most reliable model to avoid spelling errors.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Ideogram for commercial banners, flyers, typography concepts, and business posters.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Less focused on pure artistic rendering.</li>
+                                <li>Fewer advanced scene-editing features.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nano Banana -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300">Nano Banana</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Fast & Simple Graphics</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Nano Banana?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Nano Banana is designed for fast, simple image generation. It emphasizes speed and ease of use rather than extensive style adjustments. It is ideal for users who want quick visuals without learning complex settings.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Social media graphics</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Blog illustrations</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Presentation slides</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Concept sketches</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose It?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Nano Banana is highly beginner-friendly, producing simple visuals quickly without requiring prompt parameters.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Nano Banana when you need fast, everyday concept sketches or basic graphics for a blog/presentation.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Limited advanced style sliders.</li>
+                                <li>Not suited for highly detailed commercial print media.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comparison Tables -->
+        <section class="py-xl bg-surface-container-lowest/50 dark:bg-slate-900/20 border-t border-b border-outline/5 dark:border-white/5">
+            <div class="px-md md:px-xl max-w-container-max mx-auto max-w-4xl space-y-xl">
+                
+                <!-- Table 1: Matrix Comparison -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Style & Performance</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Image Generation Feature Matrix</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px] text-xs">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10">
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Feature</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">ChatGPT</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Leonardo AI</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Midjourney</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Ideogram</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Nano Banana</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm leading-relaxed">
+                                <tr>
+                                    <td class="py-sm font-semibold">Marketing Graphics</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Image Editing</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Posters</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Logos</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Concept Art</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Game Assets</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500 font-normal">⭐</td>
+                                    <td class="py-sm text-amber-500 font-normal">⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Cinematic Images</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Readable Text</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Beginner Friendly</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: Recommended AI Situation -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-secondary dark:text-purple-400">Match by Intent</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">If You Want To...</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">If You Want To...</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">Recommended AI</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm">
+                                <tr>
+                                    <td class="py-sm font-semibold">Create presentation graphics</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Edit existing images</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">ChatGPT</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Design game characters</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 font-bold">Leonardo AI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Generate fantasy artwork</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 font-bold">Midjourney</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Create posters with readable text</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold border border-outline/20">Ideogram</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Make logos with typography</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-300 font-bold border border-outline/20">Ideogram</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Produce quick illustrations</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 font-bold">Nano Banana</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Build marketing visuals</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-850 dark:text-slate-300 font-bold border border-outline/20">ChatGPT or Ideogram</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Create cinematic concept art</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 font-bold">Midjourney</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Generate professional product mockups</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 font-bold">Leonardo AI</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section: Real-World Workflow -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow bg-gradient-to-r from-primary/5 to-secondary/5">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Design Pipeline</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Real-World Product Launch Design Workflow</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-355 leading-relaxed mb-md">
+                        Imagine you're launching a new AI product. You can combine visual generators to build your brand assets efficiently:
+                    </p>
+                    <div class="space-y-sm">
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Logo & Brand Concept</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Use ChatGPT to brainstorm brand names and style guidelines. Then, generate your final high-resolution logo or banner layout with Ideogram to guarantee perfect text spelling.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Product Mockups</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Build character references or physical packaging mockups using Leonardo AI's structure controls.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Marketing Creatives</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Create gorgeous cinematic background scenes and artistic illustrations with Midjourney.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Everyday Socials</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Generate simple, quick blog visuals and social updates with Nano Banana.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="fade-up p-xl rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary text-white relative overflow-hidden premium-glow shadow-xl">
+                    <h3 class="font-heading font-extrabold text-2xl mb-sm">💡 Key Takeaways</h3>
+                    <ul class="list-disc pl-5 text-white/90 space-y-2 text-sm">
+                        <li>AI image generators create visuals from text prompts, but each tool has a different strength.</li>
+                        <li><strong>ChatGPT</strong> is best for educational graphics, image editing, UI mockups, and visuals with detailed instructions.</li>
+                        <li><strong>Leonardo AI</strong> excels at professional artwork, game assets, and product mockups.</li>
+                        <li><strong>Midjourney</strong> is the top choice for artistic, cinematic, and creative images.</li>
+                        <li><strong>Ideogram</strong> is ideal when your image needs accurate, readable text overlays.</li>
+                        <li><strong>Nano Banana</strong> is perfect for quick, simple visuals and everyday image generation.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Links -->
+        <section class="py-xl bg-surface-container-low/30 dark:bg-slate-900/10">
+            <div class="px-md md:px-xl max-w-container-max mx-auto flex justify-center">
+                <a class="group inline-flex items-center gap-sm px-xl h-14 bg-gradient-to-r from-primary to-secondary text-white font-heading font-extrabold rounded-full hover:scale-105 transition-all shadow-xl active:scale-95 text-center justify-center cursor-pointer" href="index.html">
+                    <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                    Back to Curriculum Dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl bg-surface-container-lowest dark:bg-slate-950 border-t border-outline-variant/20 dark:border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center px-md md:px-xl max-w-container-max mx-auto gap-md">
+            <div class="flex flex-col items-center md:items-start gap-xs">
+                <span class="font-heading font-extrabold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</span>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">© 2026 AI Mastery. All rights reserved.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Twitter</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Discord</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/shared.js" defer></script>
+</body>
+</html>

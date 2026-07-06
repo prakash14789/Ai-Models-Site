@@ -22,25 +22,26 @@
     const currentChapter = chapterMatch ? chapterMatch[1].padStart(2, '0') : null;
 
     /* ── Chapter list (single source of truth) ──────────────── */
-    const CHAPTERS = [
-        { num: "01", name: "ChatGPT",          cat: "Conversational" },
-        { num: "02", name: "Claude",            cat: "Conversational" },
-        { num: "03", name: "Gemini",            cat: "Conversational" },
-        { num: "04", name: "Perplexity",        cat: "Research"       },
-        { num: "05", name: "DeepSeek",          cat: "Reasoning"      },
-        { num: "06", name: "Microsoft Copilot", cat: "Productivity"   },
-        { num: "07", name: "Grok",              cat: "Social AI"      },
-        { num: "08", name: "Lovable",           cat: "Code Agent"     },
-        { num: "09", name: "Manus",             cat: "Agentic"        },
-        { num: "10", name: "Nano Banana",       cat: "Design"         },
-        { num: "11", name: "Leonardo AI",       cat: "Creative"       },
-        { num: "12", name: "Meta AI",           cat: "Chat & Gen"     },
-        { num: "13", name: "AssemblyAI",        cat: "Audio"          },
-        { num: "14", name: "Canva AI",          cat: "Design"         },
-        { num: "15", name: "Veo 3",             cat: "Video"          },
-        { num: "16", name: "Sora 2",            cat: "Video"          },
-        { num: "17", name: "Kimi",              cat: "Context"        },
-        { num: "18", name: "Kling AI",          cat: "Video"          }
+        const CHAPTERS = [
+        { num: "01", name: "Prompting Guide",   cat: "Basics"         },
+        { num: "02", name: "ChatGPT",           cat: "Conversational" },
+        { num: "03", name: "Claude",            cat: "Conversational" },
+        { num: "04", name: "Gemini",            cat: "Conversational" },
+        { num: "05", name: "Perplexity",        cat: "Research"       },
+        { num: "06", name: "DeepSeek",          cat: "Reasoning"      },
+        { num: "07", name: "Microsoft Copilot", cat: "Productivity"   },
+        { num: "08", name: "Grok",              cat: "Social AI"      },
+        { num: "09", name: "Lovable",           cat: "Code Agent"     },
+        { num: "10", name: "Manus",             cat: "Agentic"        },
+        { num: "11", name: "Nano Banana",       cat: "Design"         },
+        { num: "12", name: "Leonardo AI",       cat: "Creative"       },
+        { num: "13", name: "Meta AI",           cat: "Chat & Gen"     },
+        { num: "14", name: "AssemblyAI",        cat: "Audio"          },
+        { num: "15", name: "Canva AI",          cat: "Design"         },
+        { num: "16", name: "Veo 3",             cat: "Video"          },
+        { num: "17", name: "Sora 2",            cat: "Video"          },
+        { num: "18", name: "Kimi",              cat: "Context"        },
+        { num: "19", name: "Kling AI",          cat: "Video"          }
     ];
 
     /* ── Dark Mode ───────────────────────────────────────────── */
@@ -227,7 +228,7 @@
                 desc.textContent  = 'Mark tasks to track your certification progress.';
             } else if (doneCount === CHAPTERS.length) {
                 title.textContent = 'Curriculum Complete! 🎉';
-                desc.textContent  = "You've finished all 18 tools and unlocked certification.";
+                desc.textContent  = "You've finished all 19 chapters and unlocked certification.";
             } else {
                 title.textContent = `${doneCount} of ${CHAPTERS.length} Completed`;
                 desc.textContent  = `${CHAPTERS.length - doneCount} days remaining to finish your training.`;

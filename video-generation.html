@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Video Generation Comparison - AI Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+    <!-- Shared Tailwind Config -->
+    <script src="assets/tailwind-config.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="assets/shared.css">
+</head>
+<body class="bg-surface dark:bg-slate-950 font-body-md text-on-surface dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300">
+
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-md md:px-xl h-[72px] bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-outline/10 dark:border-white/10 shadow-[0_20px_40px_rgba(0,88,188,0.03)] transition-all duration-300">
+        <div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+            <div class="flex items-center gap-base">
+                <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html">Home</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#chapters">Chapters</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-primary dark:text-blue-400 font-bold border-b-2 border-primary dark:border-blue-400 pb-1 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+                <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300" href="index.html#about">About</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <!-- Color Theme Selector dots -->
+                <div class="flex items-center gap-1.5 mr-2">
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+                    <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+                </div>
+                <!-- Dark Mode Toggle Button -->
+                <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <a href="index.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">Get Started</a>
+                <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+            </div>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation -->
+        <div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html">Home</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+            <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+        </div>
+    </header>
+
+    <!-- Roadmap Drawer -->
+    <div id="roadmap-drawer" class="fixed top-0 right-0 h-full w-[420px] max-w-[95vw] z-[100] bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl border-l border-outline/10 dark:border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.15)] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-heading font-extrabold text-xl text-on-surface dark:text-white flex items-center gap-xs">
+                <span class="material-symbols-outlined text-primary dark:text-blue-400 animate-pulse">route</span>
+                Your Learning Path
+            </h3>
+            <button id="close-drawer" class="p-1 hover:bg-surface-container dark:hover:bg-slate-800 rounded-full transition-colors">
+                <span class="material-symbols-outlined dark:text-white">close</span>
+            </button>
+        </div>
+        
+        <!-- Progress Summary Card -->
+        <div class="p-md border-b border-outline/10 dark:border-white/10 bg-slate-50/50 dark:bg-slate-950/20">
+            <div class="flex items-center gap-md">
+                <div class="relative w-16 h-16">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                        <path class="text-slate-200 dark:text-slate-800" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="progress-ring-fill" class="text-primary dark:text-blue-400 transition-all duration-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center font-heading font-black text-sm text-on-surface dark:text-white" id="progress-percentage">
+                        0%
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-bold text-on-surface dark:text-white text-sm" id="progress-summary-title">No Chapters Completed</h4>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-400 mt-0.5" id="progress-summary-desc">Mark tasks to track your certification progress.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scrollable Roadmap Timeline -->
+        <div class="flex-1 overflow-y-auto p-md space-y-md" id="roadmap-timeline-container">
+            <!-- Timeline items rendered by JS -->
+        </div>
+    </div>
+
+    <main class="pt-[72px]">
+        
+        <!-- Hero Section -->
+        <section class="relative pt-xl pb-lg px-md md:px-xl max-w-container-max mx-auto overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-secondary/5 rounded-full blur-[100px]"></div>
+            
+            <div class="fade-up text-center relative z-10">
+                <div class="inline-flex items-center gap-xs px-sm py-xs bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-300 rounded-full mb-md">
+                    <span class="material-symbols-outlined text-[16px]">videocam</span>
+                    <span class="font-label-md text-[12px] font-bold uppercase tracking-widest">Category Overview</span>
+                </div>
+                <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-white mb-sm tracking-tight font-extrabold">Video Generation</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant dark:text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                    AI Video Generators create videos from text prompts, images, or existing videos. Instead of recording footage or using expensive editing software, you simply describe your idea, and the AI generates a video.
+                </p>
+                <div class="mt-md p-md rounded-xl max-w-3xl mx-auto bg-surface-container-low dark:bg-slate-900/60 border border-outline-variant/35 dark:border-white/10 text-on-surface-variant dark:text-slate-400 text-sm">
+                    These tools are used by filmmakers, marketers, educators, YouTubers, businesses, and content creators to produce advertisements, explainer videos, social media reels, product showcases, animations, and cinematic scenes. Each model has its own strengths, so choosing the right one depends on the type of video you want to create.
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Questions / Core Value Proposition -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-md">
+                <div class="p-lg glass-card rounded-2xl border border-primary/20 bg-primary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-primary dark:text-blue-400 mb-xs">Do all AI video generators do the same thing?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        No, they don't. Some generate Hollywood-quality cinematic videos, while others specialize in realistic talking videos, anime, advertisements, or post-production edits. The trick is knowing which tool fits your goal.
+                    </p>
+                </div>
+                <div class="p-lg glass-card rounded-2xl border border-secondary/20 bg-secondary/5">
+                    <h3 class="font-heading font-extrabold text-lg text-secondary dark:text-purple-400 mb-xs">How do I choose?</h3>
+                    <p class="text-xs text-on-surface-variant dark:text-slate-300 leading-relaxed mt-2">
+                        Choose based on your desired output format. If you need cinematic narrative, Sora is unmatched. For presenters and speech, Veo 3 is ideal. For stylized anime socials, Kling AI works best, and for editing, choose Runway.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Models Breakdown -->
+        <section class="py-xl px-md md:px-xl max-w-container-max mx-auto border-t border-outline/5 dark:border-white/5">
+            <div class="space-y-lg max-w-4xl mx-auto">
+                
+                <!-- Sora -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">Sora</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">OpenAI</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Sora?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Sora is OpenAI's AI video generation model that transforms text prompts into realistic, high-quality videos. It focuses on cinematic storytelling, smooth camera movements, and maintaining character and object consistency throughout the video.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Cinematic videos</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Storytelling & short films</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Product ads</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Educational animations</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Marketing campaigns</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Sora?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Sora is designed to look professionally filmed. It understands scenes, lighting, camera angles, object movement, and realistic physics better than most.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Sora when you need movie-like cinematic sequences, high-end promotional videos, or creative commercials.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Longer videos take significant time to render.</li>
+                                <li>Fine adjustments may require external editors.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veo 3 -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">Veo 3</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Google</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Veo 3?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Veo 3 is Google's advanced AI video generation model that creates highly realistic videos with synchronized speech, natural sound effects, and smooth motion. Unlike visual-only generators, Veo can generate matching audio directly.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Talking videos</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Educational content</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Product demos</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Business explainers</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">YouTube walkthroughs</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Veo 3?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">It generates videos with realistic voice, ambient sounds, and lip synchronization, creating a complete multimedia package.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Veo 3 when making AI presenters, training clips, narrated travel vlogs, or lessons.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Focuses more on realism than abstract artistic creativity.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kling AI -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">Kling AI</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">Stylized & Social Content</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Kling AI?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Kling AI is a video generation model developed by Kuaishou that is known for producing smooth animations, stylized videos, and high-quality visual effects. It is highly popular among creators making anime content and social media videos.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Anime styled videos</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Creative advertisements</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Fashion showcases</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Social media reels (TikTok/IG)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Kling AI?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Kling AI excels at expressive motion and artistic visual styles. It's the best option when creativity matters more than perfect realism.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Kling AI when you want engaging reels, animated promotions, or highly creative fashion ads.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Less focused on realistic voice generation and lip sync.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Runway -->
+                <div class="fade-up p-lg glass-card rounded-[2rem] border border-outline/10 dark:border-white/10 flex flex-col md:flex-row gap-lg justify-between items-start">
+                    <div class="space-y-sm flex-1">
+                        <div class="flex items-center gap-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300">Runway</span>
+                            <span class="text-xs text-on-surface-variant dark:text-slate-400">AI Editor Studio</span>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white">What is Runway?</h3>
+                        <p class="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+                            Runway is an AI-powered video creation and editing platform that combines video generation with professional editing tools. Unlike pure generators, Runway lets users edit, extend, remove backgrounds, replace objects, and enhance existing footage.
+                        </p>
+                        <div class="pt-2">
+                            <strong class="block text-xs font-bold uppercase tracking-wider text-primary dark:text-blue-400 mb-2">Best For</strong>
+                            <div class="flex flex-wrap gap-1">
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Video editing & clips</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Green screen removal</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Clip extension</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">AI background replacements</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">Post-production effects</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-md rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-outline/5 dark:border-white/5 w-full md:w-80 flex flex-col gap-sm flex-shrink-0 text-xs">
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">⭐ Why Choose Runway?</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Runway is a complete AI video editing studio. It allows you to edit existing videos, remove backgrounds, and extend clips without manual frame editing skills.</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-on-surface dark:text-white block">📅 When to Use It</span>
+                            <p class="text-on-surface-variant dark:text-slate-400 mt-1 leading-relaxed">Use Runway when you have existing clips to extend, background subjects to isolate, or want to apply visual effects.</p>
+                        </div>
+                        <div class="border-t border-outline/10 dark:border-white/10 pt-sm">
+                            <span class="font-bold text-red-600 dark:text-red-400 block">⚠️ Limitations</span>
+                            <ul class="list-disc pl-4 text-on-surface-variant dark:text-slate-400 mt-1 space-y-0.5">
+                                <li>Focuses more on editing than pure text-to-video generation.</li>
+                                <li>Advanced tools require premium plans.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comparison Tables -->
+        <section class="py-xl bg-surface-container-lowest/50 dark:bg-slate-900/20 border-t border-b border-outline/5 dark:border-white/5">
+            <div class="px-md md:px-xl max-w-container-max mx-auto max-w-4xl space-y-xl">
+                
+                <!-- Table 1: Matrix Comparison -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Head-to-Head Comparison</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Video Generation Feature Matrix</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[600px] text-xs">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10">
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Feature</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Sora</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Veo 3</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Kling AI</th>
+                                    <th class="pb-md font-heading font-bold uppercase tracking-wider text-on-surface-variant dark:text-slate-400">Runway</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm leading-relaxed">
+                                <tr>
+                                    <td class="py-sm font-semibold">Cinematic Videos</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Talking Videos</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Audio Generation</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Advertisements</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Anime & Stylized Videos</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Video Editing</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐⭐</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Beginner Friendly</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                    <td class="py-sm text-amber-500">⭐⭐⭐⭐</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Table 2: Recommended AI Situation -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-secondary dark:text-purple-400">Match by Intent</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">If You Want To...</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[500px]">
+                            <thead>
+                                <tr class="border-b border-outline/10 dark:border-white/10 text-xs">
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">If You Want To...</th>
+                                    <th class="pb-md font-heading font-extrabold uppercase tracking-widest text-on-surface-variant dark:text-slate-400 w-1/2">Recommended AI</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline/5 dark:divide-white/5 text-sm">
+                                <tr>
+                                    <td class="py-sm font-semibold">Create movie-like cinematic videos</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 font-bold">Sora</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Generate videos with speech and sound</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">Veo 3</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Make anime or creative advertisements</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 font-bold">Kling AI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Edit existing videos with AI</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">Runway</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Produce product commercials</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 font-bold">Sora or Veo 3</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Create YouTube educational content</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 font-bold">Veo 3</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Make Instagram or TikTok videos</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-400 font-bold">Kling AI</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-sm font-semibold">Add AI effects to existing videos</td>
+                                    <td class="py-sm"><span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 font-bold">Runway</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section: Real-World Workflow -->
+                <div class="fade-up glass-card rounded-[2rem] p-md md:p-xl border border-white/40 dark:border-white/10 premium-glow bg-gradient-to-r from-primary/5 to-secondary/5">
+                    <div class="border-b border-outline/10 dark:border-white/10 pb-md mb-md">
+                        <span class="font-label-md text-xs font-bold uppercase tracking-widest text-primary dark:text-blue-400">Production Pipeline</span>
+                        <h2 class="font-heading font-extrabold text-2xl text-on-surface dark:text-white mt-1">Real-World Product Launch Production Workflow</h2>
+                    </div>
+                    <p class="text-sm text-on-surface-variant dark:text-slate-355 leading-relaxed mb-md">
+                        Imagine you're launching a new smartphone. Combine video generators to create a complete visual campaign:
+                    </p>
+                    <div class="space-y-sm">
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Cinematic Teaser</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Generate a cinematic product teaser with dramatic lighting and professional camera motion using Sora.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Presenter Demonstration</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Create a detailed product presentation video featuring a speaking presenter with synchronized voice and realistic ambient audio using Veo 3.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Social media clips</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Produce eye-catching, stylized social animations and short fashion clips using Kling AI.</span>
+                            </div>
+                        </div>
+                        <div class="p-md rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-outline/10 dark:border-white/10 flex gap-sm items-start">
+                            <span class="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+                            <div>
+                                <strong class="block text-on-surface dark:text-white text-sm">Edit & Composite</strong>
+                                <span class="text-xs text-on-surface-variant dark:text-slate-400">Compile all elements together, isolate background screens, extend frames, and apply post-production effects using Runway.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways -->
+                <div class="fade-up p-xl rounded-[2.5rem] bg-gradient-to-br from-primary to-secondary text-white relative overflow-hidden premium-glow shadow-xl">
+                    <h3 class="font-heading font-extrabold text-2xl mb-sm">💡 Key Takeaways</h3>
+                    <ul class="list-disc pl-5 text-white/90 space-y-2 text-sm">
+                        <li>AI video generators create videos from text prompts, images, or existing footage.</li>
+                        <li><strong>Sora</strong> is best for cinematic storytelling and movie-quality visual scenes.</li>
+                        <li><strong>Veo 3</strong> excels at realistic videos with synchronized speech and sound.</li>
+                        <li><strong>Kling AI</strong> specializes in stylized, creative, and social media-friendly clips.</li>
+                        <li><strong>Runway</strong> is the preferred choice for post-production editing, compositing, and effects.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation Links -->
+        <section class="py-xl bg-surface-container-low/30 dark:bg-slate-900/10">
+            <div class="px-md md:px-xl max-w-container-max mx-auto flex justify-center">
+                <a class="group inline-flex items-center gap-sm px-xl h-14 bg-gradient-to-r from-primary to-secondary text-white font-heading font-extrabold rounded-full hover:scale-105 transition-all shadow-xl active:scale-95 text-center justify-center cursor-pointer" href="index.html">
+                    <span class="material-symbols-outlined transition-transform group-hover:-translate-x-1">arrow_back</span>
+                    Back to Curriculum Dashboard
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl bg-surface-container-lowest dark:bg-slate-950 border-t border-outline-variant/20 dark:border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center px-md md:px-xl max-w-container-max mx-auto gap-md">
+            <div class="flex flex-col items-center md:items-start gap-xs">
+                <span class="font-heading font-extrabold text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</span>
+                <p class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400">© 2026 AI Mastery. All rights reserved.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-md">
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Terms of Service</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">LinkedIn</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Twitter</a>
+                <a class="font-body-md text-body-md text-on-surface-variant dark:text-slate-400 hover:text-secondary transition-colors" href="#">Discord</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/shared.js" defer></script>
+</body>
+</html>
