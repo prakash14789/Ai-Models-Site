@@ -1,6 +1,6 @@
 # AI Mastery Certification Course
 
-An interactive, high-end web curriculum hub containing 18 chapters of masterclasses, walkthroughs, hands-on tasks, and evaluation checklists covering today's most powerful artificial intelligence tools.
+An interactive, high-end web curriculum hub containing 19 chapters of masterclasses, walkthroughs, hands-on tasks, and evaluation checklists covering today's most powerful artificial intelligence tools.
 
 ![AI Mastery Crystalline Globe](three.png)
 
@@ -48,10 +48,25 @@ Ai certification course/
 │   ├── tailwind-config.js  # Modular Tailwind design tokens (shared dynamically)
 │   └── shared.js           # Shared behavior: routing, theme, roadmap, progress observer
 ├── index.html              # Curriculum Main Dashboard Hub
-├── chapter-01.html         # Day 01: ChatGPT
-├── chapter-02.html         # Day 02: Claude
-...
-└── chapter-18.html         # Day 18: Kling AI
+├── chapter-01.html         # CH 01: Prompting Guide
+├── chapter-02.html         # CH 02: ChatGPT
+├── chapter-03.html         # CH 03: Claude
+├── chapter-04.html         # CH 04: Gemini
+├── chapter-05.html         # CH 05: Perplexity
+├── chapter-06.html         # CH 06: DeepSeek
+├── chapter-07.html         # CH 07: Microsoft Copilot
+├── chapter-08.html         # CH 08: Grok
+├── chapter-09.html         # CH 09: Lovable
+├── chapter-10.html         # CH 10: Manus
+├── chapter-11.html         # CH 11: NanoBanana
+├── chapter-12.html         # CH 12: Leonardo AI
+├── chapter-13.html         # CH 13: Meta AI
+├── chapter-14.html         # CH 14: AssemblyAI
+├── chapter-15.html         # CH 15: Canva AI
+├── chapter-16.html         # CH 16: Veo 3
+├── chapter-17.html         # CH 17: Sora
+├── chapter-18.html         # CH 18: Kimi AI
+└── chapter-19.html         # CH 19: Kling AI
 ```
 
 ### Static Modularization
@@ -72,3 +87,4 @@ To launch the static web application locally, start a local HTTP server:
 npx serve . -l 3000
 ```
 Open [http://localhost:3000](http://localhost:3000) in your web browser.
+
