@@ -1,0 +1,38 @@
+<div class="max-w-container-max mx-auto w-full flex items-center justify-between">
+    <div class="flex items-center gap-2">
+        <a href="index.html" class="font-heading font-black text-2xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent tracking-tight">AI Mastery</a>
+    </div>
+    <nav class="hidden md:flex items-center gap-8">
+        <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300 active:scale-95" href="index.html#home">Home</a>
+        <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300 active:scale-95" href="index.html#chapters">Chapters</a>
+        <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300 active:scale-95 cursor-pointer" id="nav-roadmap-trigger">Roadmap</a>
+        <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300 active:scale-95" href="index.html#about">About</a>
+        <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors duration-300 active:scale-95" href="index.html#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+        <!-- Color Theme Selector dots -->
+        <div class="flex items-center gap-1.5 mr-2">
+            <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#0058bc] to-[#6d36d4]" data-theme="quantum" title="Quantum Indigo"></button>
+            <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#d946ef] to-[#6366f1]" data-theme="cyberpunk" title="Cyberpunk Nebula"></button>
+            <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#f97316] to-[#ec4899]" data-theme="horizon" title="Neon Horizon"></button>
+            <button class="theme-dot w-4 h-4 rounded-full border border-black/10 dark:border-white/15 bg-gradient-to-br from-[#10b981] to-[#06b6d4]" data-theme="forest" title="Forest Aurora"></button>
+        </div>
+        <!-- Dark Mode Toggle Button -->
+        <button id="dark-mode-toggle" class="p-2 text-on-surface-variant dark:text-slate-300 hover:text-primary dark:hover:text-blue-400 transition-colors flex items-center justify-center mr-2" aria-label="Toggle Dark Mode">
+            <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+        </button>
+        <a href="chapter-01.html" class="hidden md:block px-md py-sm bg-gradient-to-r from-primary to-secondary text-white rounded-full font-label-md text-label-md uppercase tracking-wider font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-center">
+            Get Started
+        </a>
+        <span class="material-symbols-outlined md:hidden cursor-pointer dark:text-white" id="menu-toggle">menu</span>
+    </div>
+</div>
+
+<!-- Mobile Dropdown Navigation -->
+<div class="absolute top-[72px] left-0 w-full bg-white dark:bg-slate-900 border-b border-outline/10 dark:border-white/10 flex-col py-md px-md gap-md shadow-lg hidden md:hidden" id="mobile-menu">
+    <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#home">Home</a>
+    <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#chapters">Chapters</a>
+    <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm cursor-pointer" id="mobile-roadmap-trigger">Roadmap</a>
+    <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#about">About</a>
+    <a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant dark:text-slate-300 hover:text-primary py-sm" href="index.html#contact">Contact</a>
+</div>
